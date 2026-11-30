@@ -1,33 +1,50 @@
-# Google AI 服务（供手机端 GoogleAI 组，全部走固定出口避免地区判定）
-# 域名清单参考开源实践（LingJingMaster/Shadowrocket-Rules Google.list 的 Google AI 分区）
+# Google AI 服务（供手机端 GoogleAI 组，已与 clash/google-ai.list 全量同步）
 # 关键：这些规则在 [Rule] 段最前面，必须早于宽泛的 googleapis.com / 谷歌服务规则
 
 # --- Gemini / AI Studio / Gemini API ---
-DOMAIN,gemini.google.com
+DOMAIN-SUFFIX,gemini.google.com
 DOMAIN,bard.google.com
-DOMAIN,aistudio.google.com
+DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,makersuite.google.com
-DOMAIN,ai.google.dev
+DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN,proactivebackend-pa.googleapis.com
 DOMAIN,alkalicore-pa.clients6.google.com
-DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalimakersuiteapplets.pa.googleapis.com
 
-# --- NotebookLM / Labs ---
+# --- NotebookLM / Labs / 功能组件 ---
+DOMAIN,notebooklm.google.com
 DOMAIN-KEYWORD,notebooklm.google
+DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,labs.google
+DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,labstailwind.pa.googleapis.com
+DOMAIN,aisandbox-pa.googleapis.com
 
 # --- DeepMind / Antigravity / Cloud Code ---
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN,antigravity.google.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-ide-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
+DOMAIN,jetski-webchannel.googleapis.com
 DOMAIN,aiplatform.googleapis.com
+DOMAIN,aicode.googleapis.com
+DOMAIN,aicode-experiments.googleapis.com
 DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,cloudcode-pa.sandbox.googleapis.com
+DOMAIN,cloudcode-experiments.googleapis.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN,autopush-cloudcode-pa.sandbox.googleapis.com
