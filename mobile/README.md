@@ -6,19 +6,7 @@
 
 | 文件 | 客户端 | 说明 |
 |---|---|---|
-| `clash/dedione.yaml` | Stash / Clash Mi / FlClash / Clash Meta | 手机专用 Clash/Mihomo/Stash 通用配置模板（脱敏占位版）：防 iOS 50MB OOM、禁 `smux`、禁 QUIC、补齐保活与 `sniffer`、保留 `dedione固定出口` |
-| `shadowrocket/dedione.conf` | Shadowrocket | 完整配置，对齐 YaNet 分组与分流，优化 DNS / 规则顺序 / 测速容差与低内存 `DOMAIN-SET` |
-
-### Clash / Stash / FlClash 手机端导入（`clash/dedione.yaml`）
-
-raw URL：
-```text
-https://raw.githubusercontent.com/peanutgao/my-proxy-configs/main/mobile/clash/dedione.yaml
-```
-
-> 该文件为**公开脱敏模板**（不含真实凭据），下载/导入后需将以下两处占位值替换为私有资产中的真实值（或使用 `MyDedione` 本地 `scripts/build-unified.py` 自动生成成品 `.local/mobile-profile.yaml`）：
-> 1. `proxy-providers.airport.url` → 机场订阅 URL（已同时预置 Mihomo `header` 与 Stash `headers` 合法 UA）
-> 2. `proxies` 中 5 个 `dedione*` 节点的 `server` / `port` / `password` → 落地节点信息（默认 `198.51.100.1` 与全零 Base64 仅作可解析占位）
+| `shadowrocket/dedione.conf` | Shadowrocket | 完整配置，对齐 YaNet 分组与分流，优化纯 IP DoH / 直连系统 DNS / 低内存防 OOM（`ProxyLite` 替代 3.5 万条 `Global_Domain`）与近距离测速 |
 
 ## 核心设计（与电脑端 YaNet / MyDedione 对齐）
 
@@ -30,10 +18,10 @@ https://raw.githubusercontent.com/peanutgao/my-proxy-configs/main/mobile/clash/d
    - `GoogleAI`（`AI-Google.list`，已全量同步 `clash/google-ai.list`）+ `谷歌服务` → 均默认 `日本节点`（出口一致防 Gemini 风控，同时避开机场“假美国”香港落地导致地区不支持）
    - `国外AI`（第三方 `global.list` + `meta.ai` / `meta.com`）→ 默认 `手动选择`
 4. **全量 YaNet 应用组，0 孤儿组**：补齐 `App Store`（默认 `DIRECT` 防下载 403/EOF）、`广告过滤`（与 YaNet 同源 `217heidai/adblockfilters` 轻量 `DOMAIN-SET`，默认 `REJECT`）、`WhatsApp`、`Line`、`Prime Video`、`Hulu`、`Pixiv`、`港澳台媒体`（`ruleset.skk.moe`）、`巴哈姆特`、`哔哩哔哩东南亚`（`BiliBiliIntl`）、`日本网站`、`下载软件`、`国内网站` 等全部规则，所有 39 个组均有引用或绑定，无空转组。
-5. **稳定性加固**：
-   - **规则顺序**：`GEOIP,CN,国内网站` 放在最末尾 `FINAL,其他外网` 之前；前置 `Global_Domain.list` / `China_Domain.list` / `Apple_Domain.list` 使用原生 `DOMAIN-SET`，`WeChat` 换为 Shadowrocket 原生规则，所有中间 IP 规则均带 `no-resolve`，避免国外域名提前触发本地 DNS 解析与污染。
-   - **DNS 清理**：移除错误的 `#proxy` 空格写法与海外明文 UDP DNS，代理域名由远端解析，直连与节点域名统一走国内加密 DoH（阿里/腾讯）+ IP 兜底，开启 `dns-direct-fallback-proxy = true`、关闭 `dns-direct-system`。
-   - **防切线抖动**：全部 `url-test` 组统一 `interval=900, tolerance=100`，正则排除官网/到期/剩余流量提示节点以及 `Dedione出口`/`myvps` 落地节点。
+5. **稳定性加固（防卡顿、防 OOM 断联）**：
+   - **低内存防 OOM**：移除占 3.5 万行/540 KB 的 `Global_Domain.list`，换为轻量 `ProxyLite.list`（1,004 条/26.8 KB），配合 `China_Domain.list` + `GEOIP,CN` + `FINAL,其他外网`，总规则量压减超 60%（5.5 万 → 2.1 万），远离 iOS VPN 扩展 50 MB 内存上限；`Lan.list` 置顶直连，全部中间 IP 规则均带 `no-resolve`。
+   - **零自举 DNS + 国内就近 CDN**：`dns-server` / `proxy-dns-server` 改用纯 IPv4 加密 DoH（`223.5.5.5` / `1.12.12.12`）避免切网时域名 DoH 自举卡死；开启 `bypass-system = true`、`dns-direct-system = true` + `direct-dns-server = system` 并关闭 `dns-direct-fallback-proxy`，直连域名走本地 DNS 拿就近 CDN；移除 `stun-response-ip` 伪造，保障微信语音/视频与 FaceTime 稳定。
+   - **及时切线不抖动**：全部 `url-test` 调整为 `interval=300, tolerance=100, timeout=3`（缩短断流恢复窗口且防微小波动瞎切）；`自动选择` 仅测近距离港/台/日/新主力节点并排除 `0.x` 拥堵低倍率及公告/落地节点。
    - **MITM 默认关闭**：私钥已脱敏至私有库，无证书时 `enable = false`；修正 `[URL Rewrite]` 的多余单引号。
 
 ## 私有资产（订阅 / 密钥）
