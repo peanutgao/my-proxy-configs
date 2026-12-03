@@ -6,7 +6,19 @@
 
 | 文件 | 客户端 | 说明 |
 |---|---|---|
+| `clash/dedione.yaml` | Stash / Clash Mi / FlClash / Clash Meta | 手机专用 Clash/Mihomo/Stash 通用配置模板（脱敏占位版）：防 iOS 50MB OOM、禁 `smux`、禁 QUIC、补齐保活与 `sniffer`、保留 `dedione固定出口` |
 | `shadowrocket/dedione.conf` | Shadowrocket | 完整配置，对齐 YaNet 分组与分流，优化 DNS / 规则顺序 / 测速容差与低内存 `DOMAIN-SET` |
+
+### Clash / Stash / FlClash 手机端导入（`clash/dedione.yaml`）
+
+raw URL：
+```text
+https://raw.githubusercontent.com/peanutgao/my-proxy-configs/main/mobile/clash/dedione.yaml
+```
+
+> 该文件为**公开脱敏模板**（不含真实凭据），下载/导入后需将以下两处占位值替换为私有资产中的真实值（或使用 `MyDedione` 本地 `scripts/build-unified.py` 自动生成成品 `.local/mobile-profile.yaml`）：
+> 1. `proxy-providers.airport.url` → 机场订阅 URL（已同时预置 Mihomo `header` 与 Stash `headers` 合法 UA）
+> 2. `proxies` 中 5 个 `dedione*` 节点的 `server` / `port` / `password` → 落地节点信息（默认 `198.51.100.1` 与全零 Base64 仅作可解析占位）
 
 ## 核心设计（与电脑端 YaNet / MyDedione 对齐）
 
